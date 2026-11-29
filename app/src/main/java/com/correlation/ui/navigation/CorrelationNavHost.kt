@@ -25,7 +25,8 @@ fun CorrelationNavHost(
             IScreenSpec.allScreens.forEach { (_, screen) ->
                 if(screen != null) {
                     composable(
-                        route = screen.route
+                        route = screen.route,
+                        arguments = screen.arguments
                     ) { navBackStackEntry ->
                         screen.Content(
                             modifier = Modifier,

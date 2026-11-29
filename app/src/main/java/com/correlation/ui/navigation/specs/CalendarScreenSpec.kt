@@ -1,25 +1,24 @@
 package com.correlation.ui.navigation.specs
 
 import android.util.Log
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NamedNavArgument
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
-import com.correlation.R
 import com.correlation.ui.home.HomeScreen
 import com.correlation.ui.viewmodel.CalendarViewModel
 import com.correlation.ui.viewmodel.CorrelationViewModelFactory
 import com.correlation.ui.viewmodel.collectInLaunchedEffect
-import com.correlation.ui.viewmodel.intent.CalendarIntent
 
-object HomeScreenSpec: IScreenSpec {
+object CalendarScreenSpec: IScreenSpec {
     override val route = "home"
-
-    override val title = R.string.home_screen_title
+    override val arguments = emptyList<NamedNavArgument>()
+    override fun buildRoute(vararg args: String?): String = route
 
     @Composable
     override fun Content(
@@ -44,7 +43,9 @@ object HomeScreenSpec: IScreenSpec {
         }
 
         HomeScreen(
-            onDayClick = {day, dayList -> dispatcher.invoke(CalendarIntent.SelectDay(day))}
+            onDayClick = {day, dayList ->
+                Log.d("Correlation.CalendarScreenSpec", "dayClick run w/ arg: $day")
+                navController.navigate("day/${day.toString()}")}
         )
     }
 
@@ -53,5 +54,19 @@ object HomeScreenSpec: IScreenSpec {
         navController: NavHostController,
         navBackStackEntry: NavBackStackEntry?
     ) {}
+
+    @Composable
+    override fun TopAppBarNav(
+        navController: NavHostController,
+        navBackStackEntry: NavBackStackEntry?
+    ) {}
+
+    @Composable
+    override fun TopAppBarTitle(
+        navController: NavHostController,
+        navBackStackEntry: NavBackStackEntry?
+    ) {
+        Text("Calendar", color = Color.White)
+    }
 }
 

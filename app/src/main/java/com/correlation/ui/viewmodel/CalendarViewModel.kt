@@ -30,9 +30,7 @@ internal constructor(
 
     override fun handleIntent(intent: CalendarIntent){
         when(intent){
-            is CalendarIntent.SelectDay ->{
-                Log.d("Correlation.CalendarVM", "SelectDay Intent handled")
-            }
+
             else -> {}
         }
     }
